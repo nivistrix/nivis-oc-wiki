@@ -114,18 +114,31 @@ body {
 }
 
 .page-tabs .tab {
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
   padding: 8px 16px;
   color: var(--text-muted);
-  text-decoration: none;
+  font-family: var(--font-main);
   font-weight: 500;
-  font-size: 0.9rem;
-  border-bottom: 3px solid transparent;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
 }
 
 .page-tabs .tab:hover,
 .page-tabs .tab.active {
   color: var(--accent-primary);
   border-bottom-color: var(--accent-primary);
+}
+
+/* Hide inactive tab sections */
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.active {
+  display: block;
 }
 
 /* Article Headings & Links */
