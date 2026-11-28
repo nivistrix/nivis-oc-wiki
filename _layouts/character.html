@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{ page.title }} | {{ site.title }}</title>
-  <!-- Genshin-style rounded geometric font (Rubik) -->
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com/css2?family=Rubik:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
@@ -18,8 +17,6 @@
       <a href="{{ '/' | relative_url }}" class="wiki-brand">{{ site.title }}</a>
       <nav class="topbar-nav">
         <a href="{{ '/' | relative_url }}">Characters</a>
-        <a href="#lore">Lore</a>
-        <a href="#gallery">Gallery</a>
       </nav>
     </div>
   </header>
@@ -28,22 +25,22 @@
   <div class="wiki-wrapper">
     <main class="wiki-page">
       
-      <!-- Page Title & Fandom Sub-Tabs -->
+      <!-- Page Title & Genshin-Style Sub-Tabs -->
       <div class="page-header">
-        <div class="page-category">{{ page.category | default: "WIKI" }}</div>
+        <div class="page-category">{{ page.category | default: "CHARACTERS" }}</div>
         <h1>{{ page.title }}</h1>
         {% unless page.hide_tabs %}
         <div class="page-tabs">
-          <a href="#overview" class="tab active">Overview</a>
-          <a href="#lore" class="tab">Lore</a>
-          <a href="#combat" class="tab">Combat</a>
-          <a href="#gallery" class="tab">Gallery</a>
+          <button class="tab active" onclick="openTab(event, 'overview')">Overview</button>
+          <button class="tab" onclick="openTab(event, 'profile')">Profile</button>
+          <button class="tab" onclick="openTab(event, 'voice-overs')">Voice-Overs</button>
+          <button class="tab" onclick="openTab(event, 'gallery')">Gallery</button>
         </div>
         {% endunless %}
       </div>
 
       <div class="page-body">
-        <!-- Right-Side Character Infobox (Only shows if not hidden) -->
+        <!-- Right-Side Character Infobox -->
         {% unless page.hide_infobox %}
         <aside class="pi-infobox">
           <div class="pi-title">{{ page.title }}</div>
@@ -108,6 +105,27 @@
 
     </main>
   </div>
+
+  <!-- Tab Switching Script -->
+  <script>
+    function openTab(evt, tabName) {
+      // Hide all tab panels
+      const panels = document.querySelectorAll('.tab-panel');
+      panels.forEach(panel => panel.classList.remove('active'));
+
+      // Remove active highlight from all tab buttons
+      const tabs = document.querySelectorAll('.page-tabs .tab');
+      tabs.forEach(tab => tab.classList.remove('active'));
+
+      // Show the selected tab panel and highlight its button
+      const target = document.getElementById(tabName);
+      if (target) target.classList.add('active');
+      evt.currentTarget.classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
 
 </body>
 </html>
