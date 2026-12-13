@@ -290,3 +290,48 @@ body {
     margin: 0 0 20px 0;
   }
 }
+/* =========================================================
+   GENSHIN WIKI VOICE-OVER & DATA TABLES
+   ========================================================= */
+.wiki-article table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0 24px 0;
+  background-color: #191c24;
+  border: 1px solid #353a47;
+  font-size: 0.92rem;
+}
+
+/* Header Row ("Title and Requirements" | "Details") */
+.wiki-article th {
+  background-color: #242833;
+  color: #ffffff;
+  font-weight: 700;
+  text-align: left;
+  padding: 12px 14px;
+  border: 1px solid #353a47;
+}
+
+/* Data Cells */
+.wiki-article td {
+  padding: 12px 14px;
+  border: 1px solid #353a47;
+  vertical-align: middle;
+  line-height: 1.55;
+  color: #e6e8ec;
+}
+
+/* Left Column (Topic / Title) */
+.wiki-article td:first-child {
+  width: 34%;
+  background-color: #1f232d;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+/* Right Column (Details / Quote) */
+.wiki-article td:last-child {
+  width: 66%;
+  background-color: #181b22;
+}
+
