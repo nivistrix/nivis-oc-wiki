@@ -1,169 +1,150 @@
-```css
-/* =========================================================
-   CHANGE THIS HEX CODE TO SWAP YOUR HIGHLIGHT COLOR
-   ========================================================= */
+/* =========================================
+   EASY CUSTOMIZATION VARIABLES
+   Change any hex code or font right here!
+   ========================================= */
 :root {
-  --accent-highlight: #d8b878;       /* Gold banner & active tab color */
-  --accent-highlight-text: #1b1812;  /* Dark text on top of gold */
-  --accent-link: #e2c285;            /* Link text color */
-
-  --bg-outer: #111216;
-  --bg-rail: #0d0e11;
-  --bg-page: #1d1e24;
-  --bg-box: #16171c;
-  --bg-tab-inactive: #2b2d36;
-  --text-main: #e6e7eb;
-  --text-muted: #9da0ab;
-  --border-color: #323541;
+  --bg-outer: #0e1015;          /* Outer dark background */
+  --bg-page: #181b22;           /* Main wiki article sheet */
+  --bg-topbar: #111318;         /* Slim top navigation bar */
+  --bg-infobox: #13161c;        /* Infobox background */
+  --bg-infobox-row: #1b1f27;    /* Infobox label background */
+  
+  --accent-primary: #d3bc8e;    /* Genshin gold accent */
+  --accent-link: #64b5f6;       /* Wiki hyperlink blue */
+  --accent-link-hover: #90caf9; /* Link hover color */
+  
+  --text-main: #e6e8ec;         /* Main body text */
+  --text-muted: #9aa0a6;        /* Subtitles & labels */
+  --border-color: #2c313d;      /* Subtle dividers */
+  
+  --font-main: 'Rubik', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
   background-color: var(--bg-outer);
   color: var(--text-main);
-  font-family: 'Rubik', sans-serif;
+  font-family: var(--font-main);
   line-height: 1.65;
-  font-size: 15px;
+  font-size: 15.5px;
 }
 
-/* Left Fandom Navigation Rail */
-.fandom-left-rail {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 58px;
-  height: 100vh;
-  background-color: var(--bg-rail);
-  border-right: 1px solid var(--border-color);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding-top: 14px;
-  gap: 18px;
-  z-index: 200;
-}
-
-.rail-logo {
-  width: 38px;
-  height: 38px;
-  border-radius: 8px;
-  background-color: var(--accent-highlight);
-  color: var(--accent-highlight-text);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-decoration: none;
-  font-weight: bold;
-  font-size: 1.2rem;
-}
-
-.rail-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  color: var(--text-muted);
-  text-decoration: none;
-  font-size: 0.7rem;
-}
-
-.rail-item:hover { color: var(--accent-highlight); }
-
-.site-shell { margin-left: 58px; }
-
-/* Top Header */
-.wiki-community-header {
-  background-color: var(--bg-box);
+/* Slim Top Header */
+.fandom-topbar {
+  background-color: var(--bg-topbar);
   border-bottom: 1px solid var(--border-color);
+  position: sticky;
+  top: 0;
+  z-index: 100;
 }
 
-.header-inner {
+.topbar-inner {
   max-width: 1240px;
   margin: 0 auto;
-  padding: 12px 28px;
+  padding: 10px 24px;
   display: flex;
+  justify-content: space-between;
   align-items: center;
-  gap: 28px;
 }
 
-.wiki-title-link {
-  color: #ffffff;
-  font-family: 'Lora', serif;
+.wiki-brand {
+  color: var(--accent-primary);
   font-weight: 700;
-  font-size: 1.3rem;
+  font-size: 1.15rem;
   text-decoration: none;
+  letter-spacing: 0.4px;
 }
 
-.wiki-nav-menus { display: flex; gap: 20px; }
-.wiki-nav-menus a {
+.topbar-nav {
+  display: flex;
+  gap: 20px;
+}
+
+.topbar-nav a {
   color: var(--text-main);
   text-decoration: none;
   font-size: 0.9rem;
+  font-weight: 500;
 }
-.wiki-nav-menus a:hover { color: var(--accent-highlight); }
+
+.topbar-nav a:hover {
+  color: var(--accent-primary);
+}
 
 /* Main Wiki Sheet */
 .wiki-wrapper {
   max-width: 1240px;
-  margin: 22px auto 60px;
-  padding: 0 24px;
+  margin: 24px auto 60px;
+  padding: 0 20px;
 }
 
 .wiki-page {
   background-color: var(--bg-page);
   border: 1px solid var(--border-color);
   border-radius: 4px;
-  padding: 26px 36px;
+  padding: 28px 36px;
 }
 
-.page-breadcrumb {
-  font-size: 0.78rem;
-  color: var(--accent-highlight);
+/* Page Header & Tabs */
+.page-category {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--accent-primary);
+  text-transform: uppercase;
   margin-bottom: 4px;
 }
 
 .page-header h1 {
-  margin: 0 0 16px 0;
-  font-family: 'Lora', serif;
-  font-size: 2.2rem;
+  margin: 0 0 14px 0;
+  font-size: 2.1rem;
+  font-weight: 500;
   color: #ffffff;
 }
 
-/* Genshin Top Tabs */
-.genshin-top-tabs {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
+.page-tabs {
+  display: flex;
+  gap: 6px;
+  border-bottom: 1px solid var(--border-color);
   margin-bottom: 24px;
 }
 
-.g-tab {
-  background-color: var(--bg-tab-inactive);
-  color: var(--text-main);
+.page-tabs .tab {
+  background: none;
   border: none;
-  border-radius: 4px;
-  padding: 10px 14px;
-  font-family: 'Rubik', sans-serif;
-  font-size: 0.95rem;
+  border-bottom: 3px solid transparent;
+  padding: 8px 16px;
+  color: var(--text-muted);
+  font-family: var(--font-main);
   font-weight: 500;
+  font-size: 0.95rem;
   cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
 }
 
-.g-tab.active {
-  background-color: var(--accent-highlight);
-  color: var(--accent-highlight-text);
-  font-weight: 700;
+.page-tabs .tab:hover,
+.page-tabs .tab.active {
+  color: var(--accent-primary);
+  border-bottom-color: var(--accent-primary);
 }
 
-.tab-panel { display: none; }
-.tab-panel.active { display: block; }
+/* Hide inactive tab sections */
+.tab-panel {
+  display: none;
+}
 
-/* Section Headers & Gold Highlight Banner H3 */
+.tab-panel.active {
+  display: block;
+}
+
+/* Article Headings & Links */
 .wiki-article h2 {
-  font-family: 'Lora', serif;
-  font-size: 1.65rem;
+  font-size: 1.45rem;
+  font-weight: 500;
   color: #ffffff;
   border-bottom: 1px solid var(--border-color);
   padding-bottom: 6px;
@@ -171,142 +152,93 @@ body {
 }
 
 .wiki-article h3 {
-  background-color: var(--accent-highlight);
-  color: var(--accent-highlight-text);
-  font-family: 'Lora', serif;
-  font-size: 1.18rem;
-  font-weight: 700;
-  padding: 8px 16px;
-  border-radius: 6px;
-  margin-top: 22px;
-  margin-bottom: 14px;
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--accent-primary);
+  margin-top: 20px;
 }
 
-.wiki-article a { color: var(--accent-link); text-decoration: none; }
-.wiki-article a:hover { text-decoration: underline; }
+.wiki-article a {
+  color: var(--accent-link);
+  text-decoration: none;
+}
 
-/* Right Infobox */
+.wiki-article a:hover {
+  color: var(--accent-link-hover);
+  text-decoration: underline;
+}
+
+/* Portable Infobox (Genshin Fandom Style) */
 .pi-infobox {
   float: right;
-  width: 300px;
-  margin: 0 0 24px 28px;
-  background-color: var(--bg-box);
-  border: 1px solid var(--border-color);
+  width: 290px;
+  margin: 0 0 20px 28px;
+  background-color: var(--bg-infobox);
+  border: 1px solid var(--accent-primary);
   border-radius: 3px;
   overflow: hidden;
   font-size: 0.88rem;
 }
 
 .pi-title {
-  background-color: var(--accent-highlight);
-  color: var(--accent-highlight-text);
-  font-family: 'Lora', serif;
+  background-color: var(--accent-primary);
+  color: #111318;
   font-weight: 700;
-  font-size: 1.18rem;
+  font-size: 1.1rem;
   text-align: center;
   padding: 10px 12px;
 }
 
-.pi-image-tabs {
-  display: flex;
-  justify-content: center;
+.pi-image {
+  background-color: #0d0f14;
+  text-align: center;
   border-bottom: 1px solid var(--border-color);
 }
 
-.pi-img-tab {
-  background: none;
-  border: none;
-  border-bottom: 3px solid transparent;
-  color: var(--text-muted);
-  font-family: 'Rubik', sans-serif;
-  font-weight: 500;
-  padding: 8px 20px;
-  cursor: pointer;
+.pi-image img {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
-.pi-img-tab.active {
-  color: var(--accent-highlight);
-  border-bottom-color: var(--accent-highlight);
-}
-
-.pi-img { display: none; width: 100%; height: auto; }
-.pi-img.active { display: block; }
-
-/* 2x2 Grid & Roles */
-.pi-grid-2x2 {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+.pi-header {
+  background-color: var(--bg-infobox-row);
+  color: var(--accent-primary);
+  font-weight: 700;
+  text-align: center;
+  padding: 6px 10px;
   border-top: 1px solid var(--border-color);
   border-bottom: 1px solid var(--border-color);
-}
-
-.pi-grid-cell {
-  padding: 10px 8px;
-  text-align: center;
-  border-bottom: 1px solid var(--border-color);
-}
-
-.pi-grid-cell:nth-child(odd) { border-right: 1px solid var(--border-color); }
-.pi-grid-cell:nth-child(3), .pi-grid-cell:nth-child(4) { border-bottom: none; }
-.pi-grid-label { font-weight: 700; color: #ffffff; margin-bottom: 3px; }
-.pi-stars { color: #ffcc33; }
-
-.pi-roles-box {
-  padding: 10px 12px;
-  text-align: center;
-  border-bottom: 1px solid var(--border-color);
-}
-
-/* Infobox Sub-Tabs */
-.pi-subtabs, .pi-bottom-tabs {
-  display: flex;
-  border-bottom: 1px solid var(--border-color);
-  background-color: #191b22;
-}
-
-.pi-bottom-tabs { border-top: 1px solid var(--border-color); }
-
-.pi-subtab, .pi-bot-tab {
-  flex: 1;
-  background: none;
-  border: none;
-  border-bottom: 3px solid transparent;
-  color: var(--text-muted);
-  font-family: 'Rubik', sans-serif;
-  font-weight: 500;
   font-size: 0.85rem;
-  padding: 9px 6px;
-  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
 }
 
-.pi-subtab.active, .pi-bot-tab.active {
-  color: var(--accent-highlight);
-  border-bottom-color: var(--accent-highlight);
-}
-
-.pi-subpanel, .pi-botpanel { display: none; }
-.pi-subpanel.active, .pi-botpanel.active { display: block; }
-
-.pi-row {
+.pi-data {
   display: flex;
   border-bottom: 1px solid var(--border-color);
 }
-.pi-row:last-child { border-bottom: none; }
+
+.pi-data:last-child {
+  border-bottom: none;
+}
 
 .pi-label {
   width: 38%;
-  padding: 9px 10px;
-  font-weight: 700;
-  color: var(--accent-highlight);
+  padding: 8px 10px;
+  background-color: rgba(255, 255, 255, 0.02);
+  font-weight: 500;
+  color: var(--text-muted);
+  border-right: 1px solid var(--border-color);
 }
 
 .pi-value {
   width: 62%;
-  padding: 9px 10px;
+  padding: 8px 10px;
   color: var(--text-main);
 }
 
-/* Homepage Character Grid */
+/* Character Directory Cards (For index.md Homepage) */
 .char-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
@@ -315,20 +247,46 @@ body {
 }
 
 .char-card {
-  background-color: var(--bg-box);
+  background-color: var(--bg-infobox);
   border: 1px solid var(--border-color);
   border-radius: 4px;
   overflow: hidden;
   text-align: center;
   text-decoration: none !important;
+  transition: border-color 0.2s, transform 0.2s;
 }
 
-.char-card img { width: 100%; height: 170px; object-fit: cover; display: block; }
-.char-card-name { padding: 10px; color: var(--text-main); background-color: var(--bg-tab-inactive); }
+.char-card:hover {
+  border-color: var(--accent-primary);
+  transform: translateY(-2px);
+}
 
-/* Tables */
-.wiki-article table { width: 100%; border-collapse: collapse; margin-top: 14px; }
-.wiki-article th, .wiki-article td { border: 1px solid var(--border-color); padding: 10px; text-align: left; }
-.wiki-article th { background-color: var(--bg-tab-inactive); color: var(--accent-highlight); }
+.char-card img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  display: block;
+}
 
-.page-body::after { content: ""; display: table; clear: both; }
+.char-card-name {
+  padding: 10px 8px;
+  color: var(--text-main);
+  font-weight: 500;
+  font-size: 0.95rem;
+  background-color: var(--bg-infobox-row);
+}
+
+/* Clearfix for floated infobox */
+.page-body::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+@media (max-width: 768px) {
+  .pi-infobox {
+    float: none;
+    width: 100%;
+    margin: 0 0 20px 0;
+  }
+}
