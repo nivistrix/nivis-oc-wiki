@@ -1,82 +1,65 @@
 ---
 layout: character
-category: Characters
+category: CHARACTERS
 title: Character Name
-
-# Image & Tab Toggle
-image_tabs: true
-default_image: card
-card_image: /images/character-card.png
-wish_image: /images/character-wish.png
-
-# 2x2 Grid & Roles
-quality: ★★★★
-weapon: Claymore
-element: Dendro
-model_type: Tall Male
-roles: On-Field, DPS
-
-# Bio Tab
-birthday: July 9th
-constellation: Paradisaea
-region: Sumeru
-affiliations: Independent Design Studio, Kshahrewar
-special_dish: The Endeavor
-namecard: "Character: Domed Court"
-how_to_obtain: Wishes
-featured: "Previous: Banner Name"
-release_date: May 02, 2023
-tcg: Character Card, Stages
-
-# Relatives & Voice Actors Tabs
-relatives: Father's Name, Mother's Name
-va_en: English VA
-va_jp: Japanese VA
-va_cn: Chinese VA
-va_kr: Korean VA
-
-# Bottom Tabs
-additional_titles: Title 1, Title 2
-infobox_categories: Playable Characters, Sumeru Characters
+image: /images/character-name.png
+alias: Their Title or Nickname
+rarity: ★★★★★
+element: Pyro
+weapon: Sword
+region: Fontaine
+affiliation: Faction or Group
+status: Alive
 ---
 
 <div id="overview" class="tab-panel active" markdown="1">
 
+## Introduction
+Write a short 2–3 sentence introduction to your character here.
+
 ## Personality
-Write about their personality here...
+Describe how they act, their strengths, and their flaws.
 
 ## Appearance
-Write about their appearance here...
+Describe what they look like, their outfit, and their color palette.
 
 </div>
 
 <div id="profile" class="tab-panel" markdown="1">
 
-## Character Stories
+## Character Details
+Write their detailed background and daily life here.
 
-### Character Details
-Notice how three hashtags (`###`) creates the full-width gold banner header!
+## Character Story 1
+Write their early backstory here...
 
-### Character Story 1
-Write their first character story here...
+## Character Story 2
+Write another major event in their life...
+
+## Vision / Powers
+Describe how they received their Vision or abilities.
 
 </div>
 
 <div id="voice-overs" class="tab-panel" markdown="1">
 
-## Voice-Overs
+## Story & Combat Lines
 
-| Topic | Line |
+| Topic | Voice-Over |
 | :--- | :--- |
-| **Hello** | "Write greeting quote here..." |
-| **Chat: Idle** | "Write idle quote here..." |
+| **Hello** | "Write their greeting quote here..." |
+| **Chat: Idle** | "Write an idle line here..." |
+| **About Us: Past** | "Write what they say to the Traveler/protagonist..." |
+| **Elemental Burst** | "Write their ultimate attack line here!" |
 
 </div>
 
 <div id="gallery" class="tab-panel" markdown="1">
 
-## Gallery
-![Card Art](/images/character-card.png)
+## Character Art & Concepts
+![Main Portrait](/images/character-name.png)
+
+## Outfits
+![Alternate Outfit](/images/character-alt.png)
 
 </div>
-
