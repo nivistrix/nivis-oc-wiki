@@ -6,194 +6,126 @@
   <title>{{ page.title }} | {{ site.title }}</title>
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
+  <link href="https://googleapis.com/css2?family=Rubik:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
 </head>
 <body>
 
-  <!-- Left Fandom Navigation Rail -->
-  <aside class="fandom-left-rail">
-    <a href="{{ '/' | relative_url }}" class="rail-logo" title="Home">✦</a>
-    <a href="{{ '/' | relative_url }}" class="rail-item">
-      <span>👤</span>
-      <span>Chars</span>
-    </a>
-    <a href="#overview" onclick="triggerTopTab('overview')" class="rail-item">
-      <span>📄</span>
-      <span>Info</span>
-    </a>
-    <a href="#profile" onclick="triggerTopTab('profile')" class="rail-item">
-      <span>📖</span>
-      <span>Lore</span>
-    </a>
-    <a href="#gallery" onclick="triggerTopTab('gallery')" class="rail-item">
-      <span>🖼️</span>
-      <span>Gallery</span>
-    </a>
-  </aside>
-
-  <!-- Main Content Area -->
-  <div class="site-shell">
-
-    <!-- Top Community Header -->
-    <header class="wiki-community-header">
-      <div class="header-inner">
-        <a href="{{ '/' | relative_url }}" class="wiki-title-link">{{ site.title }}</a>
-        <nav class="wiki-nav-menus">
-          <a href="{{ '/' | relative_url }}">Characters ▾</a>
-          <a href="{{ '/' | relative_url }}">World &amp; Lore ▾</a>
-        </nav>
-      </div>
-    </header>
-
-    <!-- Main Wiki Sheet -->
-    <div class="wiki-wrapper">
-      <main class="wiki-page">
-
-        <!-- Page Title & Top Tabs -->
-        <div class="page-header">
-          <div class="page-breadcrumb">in: {{ page.category | default: "Characters" }}</div>
-          <h1>{{ page.title }}</h1>
-
-          {% unless page.hide_tabs %}
-          <div class="genshin-top-tabs">
-            <button id="btn-overview" class="g-tab active" onclick="openMainTab(event, 'overview')">Overview</button>
-            <button id="btn-profile" class="g-tab" onclick="openMainTab(event, 'profile')">Profile</button>
-            <button id="btn-voice-overs" class="g-tab" onclick="openMainTab(event, 'voice-overs')">Voice-Overs</button>
-            <button id="btn-gallery" class="g-tab" onclick="openMainTab(event, 'gallery')">Gallery</button>
-          </div>
-          {% endunless %}
-        </div>
-
-        <div class="page-body">
-
-          <!-- Right-Side Character Infobox -->
-          {% unless page.hide_infobox %}
-          <aside class="pi-infobox">
-            <div class="pi-title">{{ page.title }}</div>
-
-            <!-- Card / Wish Image Tabs (Only shows if image_tabs is true) -->
-            {% if page.image_tabs == true %}
-            <div class="pi-image-tabs">
-              <button class="pi-img-tab active" onclick="switchInfoboxImage(event, 'pi-img-card')">Card</button>
-              <button class="pi-img-tab" onclick="switchInfoboxImage(event, 'pi-img-wish')">Wish</button>
-            </div>
-            {% endif %}
-
-            <div class="pi-image-container">
-              {% if page.card_image %}
-                <img id="pi-img-card" class="pi-img {% unless page.default_image == 'wish' %}active{% endunless %}" src="{{ page.card_image | relative_url }}" alt="{{ page.title }} Card">
-              {% endif %}
-              {% if page.wish_image %}
-                <img id="pi-img-wish" class="pi-img {% if page.default_image == 'wish' or page.card_image == nil %}active{% endif %}" src="{{ page.wish_image | relative_url }}" alt="{{ page.title }} Wish">
-              {% endif %}
-            </div>
-
-            <!-- 2x2 Grid -->
-            <div class="pi-grid-2x2">
-              <div class="pi-grid-cell">
-                <div class="pi-grid-label">Quality</div>
-                <div class="pi-grid-val pi-stars">{{ page.quality | default: "★★★★★" }}</div>
-              </div>
-              <div class="pi-grid-cell">
-                <div class="pi-grid-label">Weapon</div>
-                <div class="pi-grid-val">{{ page.weapon | default: "—" }}</div>
-              </div>
-              <div class="pi-grid-cell">
-                <div class="pi-grid-label">Element</div>
-                <div class="pi-grid-val">{{ page.element | default: "—" }}</div>
-              </div>
-              <div class="pi-grid-cell">
-                <div class="pi-grid-label">Model Type</div>
-                <div class="pi-grid-val">{{ page.model_type | default: "—" }}</div>
-              </div>
-            </div>
-
-            <!-- Character Roles -->
-            {% if page.roles %}
-            <div class="pi-roles-box">
-              <div class="pi-grid-label">Character Roles</div>
-              <div class="pi-grid-val">{{ page.roles }}</div>
-            </div>
-            {% endif %}
-
-            <!-- Middle Sub-Tabs: Bio | Relatives | Voice Actors -->
-            <div class="pi-subtabs">
-              <button class="pi-subtab active" onclick="openInfoboxSubtab(event, 'ib-bio')">Bio</button>
-              <button class="pi-subtab" onclick="openInfoboxSubtab(event, 'ib-relatives')">Relatives</button>
-              <button class="pi-subtab" onclick="openInfoboxSubtab(event, 'ib-va')">Voice Actors</button>
-            </div>
-
-            <!-- Bio Tab -->
-            <div id="ib-bio" class="pi-subpanel active">
-              {% if page.birthday %}<div class="pi-row"><div class="pi-label">Birthday</div><div class="pi-value">{{ page.birthday }}</div></div>{% endif %}
-              {% if page.constellation %}<div class="pi-row"><div class="pi-label">Constellation</div><div class="pi-value">{{ page.constellation }}</div></div>{% endif %}
-              {% if page.region %}<div class="pi-row"><div class="pi-label">Region</div><div class="pi-value">{{ page.region }}</div></div>{% endif %}
-              {% if page.affiliations %}<div class="pi-row"><div class="pi-label">Affiliations</div><div class="pi-value">{{ page.affiliations }}</div></div>{% endif %}
-              {% if page.special_dish %}<div class="pi-row"><div class="pi-label">Special Dish</div><div class="pi-value">{{ page.special_dish }}</div></div>{% endif %}
-              {% if page.namecard %}<div class="pi-row"><div class="pi-label">Namecard</div><div class="pi-value">{{ page.namecard }}</div></div>{% endif %}
-              {% if page.how_to_obtain %}<div class="pi-row"><div class="pi-label">How to Obtain</div><div class="pi-value">{{ page.how_to_obtain }}</div></div>{% endif %}
-              {% if page.featured %}<div class="pi-row"><div class="pi-label">Featured</div><div class="pi-value">{{ page.featured }}</div></div>{% endif %}
-              {% if page.release_date %}<div class="pi-row"><div class="pi-label">Release Date</div><div class="pi-value">{{ page.release_date }}</div></div>{% endif %}
-              {% if page.tcg %}<div class="pi-row"><div class="pi-label">Genius Invokation TCG</div><div class="pi-value">{{ page.tcg }}</div></div>{% endif %}
-            </div>
-
-            <!-- Relatives Tab -->
-            <div id="ib-relatives" class="pi-subpanel">
-              <div class="pi-row">
-                <div class="pi-label">Relatives</div>
-                <div class="pi-value">{{ page.relatives | default: "None listed" }}</div>
-              </div>
-            </div>
-
-            <!-- Voice Actors Tab -->
-            <div id="ib-va" class="pi-subpanel">
-              {% if page.va_en %}<div class="pi-row"><div class="pi-label">English</div><div class="pi-value">{{ page.va_en }}</div></div>{% endif %}
-              {% if page.va_jp %}<div class="pi-row"><div class="pi-label">Japanese</div><div class="pi-value">{{ page.va_jp }}</div></div>{% endif %}
-              {% if page.va_cn %}<div class="pi-row"><div class="pi-label">Chinese</div><div class="pi-value">{{ page.va_cn }}</div></div>{% endif %}
-              {% if page.va_kr %}<div class="pi-row"><div class="pi-label">Korean</div><div class="pi-value">{{ page.va_kr }}</div></div>{% endif %}
-            </div>
-
-            <!-- Bottom Sub-Tabs: Additional Titles | Categories -->
-            <div class="pi-bottom-tabs">
-              <button class="pi-bot-tab active" onclick="openBottomSubtab(event, 'ib-titles')">Additional Titles</button>
-              <button class="pi-bot-tab" onclick="openBottomSubtab(event, 'ib-cats')">Categories</button>
-            </div>
-
-            <div id="ib-titles" class="pi-botpanel active">
-              <div class="pi-row"><div class="pi-value" style="width:100%;">{{ page.additional_titles | default: "None" }}</div></div>
-            </div>
-
-            <div id="ib-cats" class="pi-botpanel">
-              <div class="pi-row"><div class="pi-value" style="width:100%;">{{ page.infobox_categories | default: "Playable Characters" }}</div></div>
-            </div>
-
-          </aside>
-          {% endunless %}
-
-          <!-- Main Markdown Content -->
-          <article class="wiki-article">
-            {{ content }}
-          </article>
-
-        </div>
-      </main>
+  <!-- Slim Top Wiki Header -->
+  <header class="fandom-topbar">
+    <div class="topbar-inner">
+      <a href="{{ '/' | relative_url }}" class="wiki-brand">{{ site.title }}</a>
+      <nav class="topbar-nav">
+        <a href="{{ '/' | relative_url }}">Characters</a>
+      </nav>
     </div>
+  </header>
+
+  <!-- Main Wiki Sheet -->
+  <div class="wiki-wrapper">
+    <main class="wiki-page">
+      
+      <!-- Page Title & Genshin-Style Sub-Tabs -->
+      <div class="page-header">
+        <div class="page-category">{{ page.category | default: "CHARACTERS" }}</div>
+        <h1>{{ page.title }}</h1>
+        {% unless page.hide_tabs %}
+        <div class="page-tabs">
+          <button class="tab active" onclick="openTab(event, 'overview')">Overview</button>
+          <button class="tab" onclick="openTab(event, 'profile')">Profile</button>
+          <button class="tab" onclick="openTab(event, 'voice-overs')">Voice-Overs</button>
+          <button class="tab" onclick="openTab(event, 'gallery')">Gallery</button>
+        </div>
+        {% endunless %}
+      </div>
+
+      <div class="page-body">
+        <!-- Right-Side Character Infobox -->
+        {% unless page.hide_infobox %}
+        <aside class="pi-infobox">
+          <div class="pi-title">{{ page.title }}</div>
+          
+          {% if page.image %}
+          <div class="pi-image">
+            <img src="{{ page.image | relative_url }}" alt="{{ page.title }}">
+          </div>
+          {% endif %}
+
+          <div class="pi-header">Bio &amp; Identity</div>
+          {% if page.alias %}
+          <div class="pi-data">
+            <div class="pi-label">Title / Alias</div>
+            <div class="pi-value">{{ page.alias }}</div>
+          </div>
+          {% endif %}
+          {% if page.rarity %}
+          <div class="pi-data">
+            <div class="pi-label">Quality</div>
+            <div class="pi-value">{{ page.rarity }}</div>
+          </div>
+          {% endif %}
+          {% if page.element %}
+          <div class="pi-data">
+            <div class="pi-label">Element</div>
+            <div class="pi-value">{{ page.element }}</div>
+          </div>
+          {% endif %}
+          {% if page.weapon %}
+          <div class="pi-data">
+            <div class="pi-label">Weapon</div>
+            <div class="pi-value">{{ page.weapon }}</div>
+          </div>
+          {% endif %}
+          {% if page.region %}
+          <div class="pi-data">
+            <div class="pi-label">Region</div>
+            <div class="pi-value">{{ page.region }}</div>
+          </div>
+          {% endif %}
+          {% if page.affiliation %}
+          <div class="pi-data">
+            <div class="pi-label">Affiliation</div>
+            <div class="pi-value">{{ page.affiliation }}</div>
+          </div>
+          {% endif %}
+          {% if page.status %}
+          <div class="pi-data">
+            <div class="pi-label">Status</div>
+            <div class="pi-value">{{ page.status }}</div>
+          </div>
+          {% endif %}
+        </aside>
+        {% endunless %}
+
+        <!-- Markdown Article Content -->
+        <article class="wiki-article">
+          {{ content }}
+        </article>
+      </div>
+
+    </main>
   </div>
 
-  <!-- Interactive Tab Scripts -->
+  <!-- Tab Switching Script -->
   <script>
-    function openMainTab(evt, tabName) {
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('.g-tab').forEach(t => t.classList.remove('active'));
-      document.getElementById(tabName)?.classList.add('active');
-      evt?.currentTarget?.classList.add('active');
-    }
+    function openTab(evt, tabName) {
+      // Hide all tab panels
+      const panels = document.querySelectorAll('.tab-panel');
+      panels.forEach(panel => panel.classList.remove('active'));
 
-    function triggerTopTab(tabName) {
-      document.getElementById('btn-' + tabName)?.click();
-    }
+      // Remove active highlight from all tab buttons
+      const tabs = document.querySelectorAll('.page-tabs .tab');
+      tabs.forEach(tab => tab.classList.remove('active'));
 
-    function switchInfoboxImage(evt, imgId) {
-      document.querySelectorAll('.pi-img').forEach(img => img.classList.remove('active'));
-      document.querySelectorAll('.pi-img-tab').forEach(btn => btn.classList.remove('active'));
+      // Show the selected tab panel and highlight its button
+      const target = document.getElementById(tabName);
+      if (target) target.classList.add('active');
+      evt.currentTarget.classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
+
+</body>
+</html>
